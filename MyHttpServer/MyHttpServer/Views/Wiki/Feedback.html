@@ -1,0 +1,50 @@
+<nav class="breadcrumbs"><a href="${BasePath}/">Главная</a> › <span>Предложить правку</span></nav>
+
+<div class="auth-card auth-card--wide">
+    <h1>Предложить правку</h1>
+    <p class="lead">Нашли неточность или хотите дополнить статью? Напишите нам — сообщение увидят администраторы.</p>
+
+    $if(Errors)
+    <ul class="alert alert--error">
+        $foreach(e in Errors)<li>${e}</li>$endfor
+    </ul>
+    $endif
+
+    <form class="form" method="post" action="${BasePath}/feedback/send" data-validate novalidate>
+        <div class="field">
+            <label for="name">Ваше имя</label>
+            <input id="name" name="name" type="text" value="${Name}" maxlength="40"
+                   data-label="Имя" data-required="true" data-maxlength="40"
+                   data-pattern="${NamePattern}" data-message="${NameMessage}">
+            <div class="field-error"></div>
+        </div>
+
+        <div class="field">
+            <label for="email">Email для ответа</label>
+            <input id="email" name="email" type="text" value="${Email}" maxlength="120"
+                   data-label="Email" data-required="true" data-maxlength="120"
+                   data-pattern="${EmailPattern}" data-message="${EmailMessage}">
+            <div class="field-error"></div>
+        </div>
+
+        <div class="field">
+            <label for="topic">Тема</label>
+            <select id="topic" name="topic" data-label="Тема" data-required="true">
+                <option value="">— выберите —</option>
+                $foreach(t in Topics)
+                <option value="${t.Value}" $if(t.Selected)selected$endif>${t.Label}</option>
+                $endfor
+            </select>
+            <div class="field-error"></div>
+        </div>
+
+        <div class="field">
+            <label for="message">Сообщение</label>
+            <textarea id="message" name="message" rows="6" maxlength="1000" data-counter="1000"
+                      data-label="Сообщение" data-required="true" data-minlength="10" data-maxlength="1000">${Message}</textarea>
+            <div class="field-error"></div>
+        </div>
+
+        <button class="btn" type="submit">Отправить</button>
+    </form>
+</div>

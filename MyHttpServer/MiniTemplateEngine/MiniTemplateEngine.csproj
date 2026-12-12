@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>MiniTemplateEngine</RootNamespace>
+    <!-- Генерировать XML-файл документации из /// комментариев -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Тесты видят internal-классы (Tokenizer, TemplateParser, ExpressionEvaluator) -->
+    <InternalsVisibleTo Include="MiniTemplateEngine.Tests" />
+  </ItemGroup>
+
+</Project>

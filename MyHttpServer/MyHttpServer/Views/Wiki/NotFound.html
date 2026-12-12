@@ -1,0 +1,22 @@
+<section class="notfound">
+    <div class="notfound__code" aria-hidden="true">4<span>🔍</span>4</div>
+    <h1>Страница не найдена</h1>
+    <p class="lead">${Text}</p>
+    <p class="notfound__joke">Улики говорят, что такой комнаты в особняке никогда не было. Дворецкий всё отрицает.</p>
+
+    <form class="search-page" action="${BasePath}/wiki/search" method="get" data-validate novalidate>
+        <div class="field">
+            <input type="search" name="q" maxlength="60" placeholder="Попробуйте найти нужное…"
+                   data-label="Запрос" data-required="true" data-minlength="2" data-maxlength="60">
+            <div class="field-error"></div>
+        </div>
+        <button class="btn" type="submit">Найти</button>
+    </form>
+
+    <div class="notfound__links">
+        <a class="btn" href="${BasePath}/">На главную</a>
+        <a class="btn btn--ghost" href="${BasePath}/wiki/characters">Персонажи</a>
+        <a class="btn btn--ghost" href="${BasePath}/wiki/weapons">Оружие</a>
+        <a class="btn btn--ghost" href="${BasePath}/wiki/rooms">Комнаты</a>
+    </div>
+</section>

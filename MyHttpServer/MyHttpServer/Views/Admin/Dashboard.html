@@ -1,0 +1,16 @@
+<nav class="breadcrumbs"><a href="${BasePath}/">Главная</a> › <span>Админ-панель</span></nav>
+
+<h1 class="page-title">Админ-панель</h1>
+<p class="lead">Управление содержимым вики. Вы вошли как <strong>${UserName}</strong>.</p>
+
+<div class="cards">
+    $foreach(s in Sections)
+    <a class="card" href="${s.Href}">
+        <span class="card__icon">🗂️</span>
+        <span class="card__body">
+            <span class="card__title">${s.Title}</span>
+            <span class="card__subtitle">Записей: ${s.Count}</span>
+        </span>
+    </a>
+    $endfor
+</div>

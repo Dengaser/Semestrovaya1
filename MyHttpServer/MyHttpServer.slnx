@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Элементы решения/" />
+  <Project Path="MiniTemplateEngine.Tests/MiniTemplateEngine.Tests.csproj" />
+  <Project Path="MiniTemplateEngine/MiniTemplateEngine.csproj" />
+  <Project Path="MyHttpServer.ORM.UnitTests/MyHttpServer.ORM.UnitTests.csproj" />
+  <Project Path="MyHttpServer.ORM/MyHttpServer.ORM.csproj" />
+  <Project Path="MyHttpServer.Tests/MyHttpServer.Tests.csproj" />
+  <Project Path="MyHttpServer/MyHttpServer.csproj" />
+</Solution>

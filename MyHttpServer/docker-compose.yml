@@ -1,0 +1,37 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "9999:9999"
+    volumes:
+      # Настройки для Docker: сервер слушает все адреса, БД — по имени сервиса "db"
+      - ./MyHttpServer/settings.docker.json:/app/settings.json:ro
+    # Программа читает команды из консоли (exit) — оставляем консоль открытой
+    stdin_open: true
+    tty: true
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: apppassword
+      POSTGRES_DB: appdb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Таблицы users/products для мини-ORM (выполняется один раз, при создании тома).
+      # Таблицы вики (cluedo.sql) сервер создаёт сам при каждом старте.
+      - ./MyHttpServer/Database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U appuser -d appdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

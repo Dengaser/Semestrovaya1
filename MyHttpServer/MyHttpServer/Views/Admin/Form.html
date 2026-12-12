@@ -1,0 +1,79 @@
+<nav class="breadcrumbs"><a href="${BasePath}/">Главная</a> › <a href="${BasePath}/admin">Админ-панель</a> › <a href="${BasePath}/admin/list?entity=${Key}">Назад к списку</a></nav>
+
+<h1 class="page-title">${Heading}</h1>
+
+$if(Errors)
+<ul class="alert alert--error">
+    $foreach(e in Errors)<li>${e}</li>$endfor
+</ul>
+$endif
+
+<form class="form form--admin" method="post" action="${BasePath}/admin/save" data-validate novalidate>
+    <input type="hidden" name="entity" value="${Key}">
+    <input type="hidden" name="id" value="${Id}">
+
+    $foreach(f in Fields)
+    <div class="field $if(f.Error)invalid$endif">
+        <label for="field-${f.Name}">${f.Label}$if(f.Required) <span class="req">*</span>$endif</label>
+
+        $if(f.IsText)
+        <input id="field-${f.Name}" name="${f.Name}" type="text" value="${f.Value}"
+               data-label="${f.Label}" data-required="$if(f.Required)true$endif" data-minlength="${f.MinLength}" data-maxlength="${f.MaxLength}"
+               data-pattern="${f.Pattern}" data-message="${f.PatternMessage}" $if(f.ReadOnly)readonly$endif>
+        $endif
+
+        $if(f.IsNumber)
+        <input id="field-${f.Name}" name="${f.Name}" type="number" value="${f.Value}" min="${f.Min}" max="${f.Max}"
+               data-label="${f.Label}" data-required="$if(f.Required)true$endif" data-min="${f.Min}" data-max="${f.Max}" data-type="number">
+        $endif
+
+        $if(f.IsTextArea)
+        <textarea id="field-${f.Name}" name="${f.Name}" rows="5" data-counter="${f.MaxLength}"
+                  data-label="${f.Label}" data-required="$if(f.Required)true$endif" data-minlength="${f.MinLength}" data-maxlength="${f.MaxLength}">${f.Value}</textarea>
+        $endif
+
+        $if(f.IsHtml)
+        <div class="wysiwyg" data-wysiwyg>
+            <textarea id="field-${f.Name}" name="${f.Name}" rows="14"
+                      data-label="${f.Label}" data-required="$if(f.Required)true$endif" data-maxlength="${f.MaxLength}">${f.Value}</textarea>
+        </div>
+        $endif
+
+        $if(f.IsSelect)
+        <select id="field-${f.Name}" name="${f.Name}" data-label="${f.Label}" data-required="$if(f.Required)true$endif">
+            $foreach(o in f.Options)
+            <option value="${o.Value}" $if(o.Selected)selected$endif>${o.Label}</option>
+            $endfor
+        </select>
+        $endif
+
+        $if(f.IsImage)
+        <div class="image-field" data-image-field>
+            <input type="hidden" id="field-${f.Name}" name="${f.Name}" value="${f.Value}" data-image-value>
+            <div class="image-field__preview" data-image-preview hidden></div>
+            <div class="image-field__controls">
+                <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-image-file aria-label="Загрузить файл изображения">
+                <input type="text" placeholder="…или вставьте ссылку https://…" autocomplete="off" data-image-url aria-label="Ссылка на изображение">
+                <button class="btn btn--small btn--ghost" type="button" data-image-clear hidden>Убрать изображение</button>
+            </div>
+            <div class="field-hint" data-image-status></div>
+        </div>
+        $endif
+
+        $if(f.IsCheckbox)
+        <input id="field-${f.Name}" name="${f.Name}" type="checkbox" value="true" $if(f.Checked)checked$endif>
+        $endif
+
+        $if(f.Hint)<div class="field-hint">${f.Hint}</div>$endif
+        <div class="field-error">${f.Error}</div>
+    </div>
+    $endfor
+
+    <div class="form__actions">
+        <button class="btn" type="submit">Сохранить</button>
+        <a class="btn btn--ghost" href="${BasePath}/admin/list?entity=${Key}">Отмена</a>
+    </div>
+</form>
+
+<script src="${BasePath}/cluedo/js/editor.js"></script>
+<script src="${BasePath}/cluedo/js/image-field.js"></script>

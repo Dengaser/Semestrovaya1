@@ -1,0 +1,24 @@
+{
+  "Server": {
+    "Port": "9999",
+    "Host": "127.0.0.1",
+    "Path": "connection/"
+  },
+  "Smtp": {
+    "Host": "smtp.yandex.ru",
+    "Port": 465,
+    "EnableSsl": true,
+    "User": "Dengas404@yandex.com",
+    "Password": "CHANGE_ME",
+    "From": "Dengas404@yandex.com"
+  },
+  "Homework": {
+    "Group": "11-541",
+    "FullName": "Акимов Даниил Дмитриевич",
+    "ProjectPath": ""
+  },
+  "Database": {
+    "ConnectionString": "Host=127.0.0.1;Port=5433;Database=minihttpserver;Username=postgres;Password=postgres"
+  }
+
+}

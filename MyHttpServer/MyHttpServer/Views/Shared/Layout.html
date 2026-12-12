@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${Title} — Cluedo Wiki</title>
+    <link rel="stylesheet" href="${BasePath}/cluedo/css/wiki.css">
+</head>
+<body data-base="${BasePath}">
+
+<header class="global-bar">
+    <div class="container global-bar__inner">
+        <a class="brand" href="${BasePath}/"><span class="brand__mark">?</span> Cluedo&nbsp;Wiki</a>
+
+        <form class="search" action="${BasePath}/wiki/search" method="get" role="search" autocomplete="off">
+            <input id="site-search" name="q" type="search" placeholder="Поиск по вики…" maxlength="60" aria-label="Поиск по вики" data-suggest-url="${BasePath}/api/search">
+            <button type="submit" class="search__btn" aria-label="Найти">🔍</button>
+            <div id="search-suggest" class="suggest" hidden></div>
+        </form>
+
+        <nav class="user-nav" aria-label="Пользователь">
+            $if(IsLoggedIn)
+                <span class="user-nav__name">👤 ${UserName}</span>
+                $if(IsStaff)<a href="${BasePath}/admin">Админ-панель</a>$endif
+                <form class="inline-form" method="post" action="${BasePath}/account/logout">
+                    <button type="submit" class="link-button">Выйти</button>
+                </form>
+            $else
+                <a href="${BasePath}/account/login">Войти</a>
+                <a class="btn btn--small" href="${BasePath}/account/register">Регистрация</a>
+            $endif
+        </nav>
+    </div>
+</header>
+
+<div class="wiki-header">
+    <div class="container wiki-header__inner">
+        <div>
+            <a class="wiki-title" href="${BasePath}/">Cluedo Wiki</a>
+            <div class="wiki-tagline">Энциклопедия настольной детективной игры</div>
+        </div>
+        <a class="btn btn--accent" href="${BasePath}/feedback">✎ Предложить правку</a>
+    </div>
+    <nav class="container tabs" aria-label="Разделы">
+        <a href="${BasePath}/" class="$if(Active == 'home')active$endif">Главная</a>
+        <a href="${BasePath}/wiki/page?slug=rules" class="$if(Active == 'articles')active$endif">Статьи</a>
+        <a href="${BasePath}/wiki/characters" class="$if(Active == 'characters')active$endif">Персонажи</a>
+        <a href="${BasePath}/wiki/weapons" class="$if(Active == 'weapons')active$endif">Оружие</a>
+        <a href="${BasePath}/wiki/rooms" class="$if(Active == 'rooms')active$endif">Комнаты</a>
+        <a href="${BasePath}/wiki/editions" class="$if(Active == 'editions')active$endif">Издания</a>
+        <a href="${BasePath}/wiki/recent" class="$if(Active == 'recent')active$endif">Недавние правки</a>
+    </nav>
+</div>
+
+<main class="container page">
+    $raw{Body}
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <span>Cluedo Wiki — учебный проект по «Основам разработки ИС». Cluedo и Clue — торговые марки их правообладателей.</span>
+        <span>© ${Year}</span>
+    </div>
+</footer>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="${BasePath}/cluedo/js/validate.js"></script>
+<script src="${BasePath}/cluedo/js/site.js"></script>
+</body>
+</html>

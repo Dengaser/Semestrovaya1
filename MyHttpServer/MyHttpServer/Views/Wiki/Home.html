@@ -1,0 +1,70 @@
+<section class="hero">
+    <div class="hero__text">
+        <h1>Добро пожаловать в Cluedo&nbsp;Wiki!</h1>
+        <p>Свободная энциклопедия настольной игры Cluedo (в США — Clue): правила, персонажи, оружие, комнаты особняка и история игры.</p>
+        <div class="stats">
+            <div class="stat"><strong>${ArticleCount}</strong><span>статей</span></div>
+            <div class="stat"><strong>${CharacterCount}</strong><span>персонажей</span></div>
+            <div class="stat"><strong>${WeaponCount}</strong><span>орудий</span></div>
+            <div class="stat"><strong>${RoomCount}</strong><span>комнат</span></div>
+        </div>
+    </div>
+</section>
+
+<div class="layout">
+    <div class="layout__main">
+        $if(FeaturedTitle)
+        <article class="box featured">
+            <div class="box__label">Главная статья</div>
+            <h2><a href="${FeaturedHref}">${FeaturedTitle}</a></h2>
+            <p>${FeaturedSummary}</p>
+            <a class="btn" href="${FeaturedHref}">Читать полностью →</a>
+        </article>
+        $endif
+
+        <section class="box">
+            <h2 class="box__title">Подозреваемые</h2>
+            <div class="chips">
+                $foreach(c in Suspects)
+                <a class="chip" href="${c.Href}">$if(c.ImageUrl)<img class="chip__img" src="${c.ImageUrl}" alt="" loading="lazy">$else<span class="dot" style="background:${c.Color}"></span>$endif${c.Title}</a>
+                $endfor
+            </div>
+        </section>
+
+        <section class="box">
+            <h2 class="box__title">Оружие</h2>
+            <div class="chips">
+                $foreach(w in Weapons)
+                <a class="chip" href="${w.Href}">$if(w.ImageUrl)<img class="chip__img" src="${w.ImageUrl}" alt="" loading="lazy">$else<span class="chip__icon">${w.Icon}</span>$endif${w.Title}</a>
+                $endfor
+            </div>
+        </section>
+
+        <section class="box">
+            <h2 class="box__title">Комнаты особняка</h2>
+            <div class="chips">
+                $foreach(r in Rooms)
+                <a class="chip" href="${r.Href}">$if(r.ImageUrl)<img class="chip__img" src="${r.ImageUrl}" alt="" loading="lazy">$else<span class="chip__icon">${r.Icon}</span>$endif${r.Title}</a>
+                $endfor
+            </div>
+        </section>
+    </div>
+
+    <aside class="layout__side">
+        <section class="box">
+            <h2 class="box__title">Недавние правки</h2>
+            <ul class="plain-list">
+                $foreach(a in Recent)
+                <li><a href="${a.Href}">${a.Title}</a><span class="muted">${a.Subtitle}</span></li>
+                $endfor
+            </ul>
+            <a class="more" href="${BasePath}/wiki/recent">Все правки →</a>
+        </section>
+
+        <section class="box box--accent">
+            <h2 class="box__title">Нашли ошибку?</h2>
+            <p>Вики может редактировать каждый: расскажите нам, что исправить или добавить.</p>
+            <a class="btn btn--accent" href="${BasePath}/feedback">Предложить правку</a>
+        </section>
+    </aside>
+</div>

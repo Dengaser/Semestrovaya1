@@ -1,0 +1,38 @@
+<nav class="breadcrumbs"><a href="${BasePath}/">Главная</a> › <a href="${BasePath}/admin">Админ-панель</a> › <span>${Heading}</span></nav>
+
+<div class="toolbar">
+    <h1 class="page-title">${Heading}</h1>
+    $if(CanCreate)<a class="btn" href="${BasePath}/admin/edit?entity=${Key}">+ Добавить</a>$endif
+</div>
+
+$if(Notice)<div class="alert alert--ok">${Notice}</div>$endif
+
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                $foreach(col in Columns)<th>${col}</th>$endfor
+                <th class="table__actions">Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            $foreach(row in Rows)
+            <tr>
+                <td>${row.Id}</td>
+                $foreach(cell in row.Cells)<td>${cell}</td>$endfor
+                <td class="table__actions">
+                    $if(CanEdit)<a class="btn btn--small" href="${BasePath}/admin/edit?entity=${Key}&id=${row.Id}">Изменить</a>$endif
+                    $if(CanDelete)
+                    <form class="inline-form" method="post" action="${BasePath}/admin/delete" data-confirm="Удалить запись №${row.Id}? Это действие нельзя отменить.">
+                        <input type="hidden" name="entity" value="${Key}">
+                        <input type="hidden" name="id" value="${row.Id}">
+                        <button class="btn btn--small btn--danger" type="submit">Удалить</button>
+                    </form>
+                    $endif
+                </td>
+            </tr>
+            $endfor
+        </tbody>
+    </table>
+</div>

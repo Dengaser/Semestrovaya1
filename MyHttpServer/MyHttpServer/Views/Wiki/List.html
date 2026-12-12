@@ -1,0 +1,37 @@
+<nav class="breadcrumbs"><a href="${BasePath}/">Главная</a> › <span>${Heading}</span></nav>
+
+<h1 class="page-title">${Heading}</h1>
+
+$if(IsSearch)
+<form class="search-page" action="${BasePath}/wiki/search" method="get" data-validate novalidate>
+    <div class="field">
+        <input type="search" name="q" value="${Query}" maxlength="60" placeholder="Что вы ищете?"
+               data-label="Запрос" data-required="true" data-minlength="2" data-maxlength="60">
+        <div class="field-error"></div>
+    </div>
+    <button class="btn" type="submit">Найти</button>
+</form>
+$endif
+
+$if(Intro)<p class="lead">${Intro}</p>$endif
+
+<div class="cards">
+    $foreach(c in Items)
+    <a class="card $if(c.ImageUrl)card--photo$endif" href="${c.Href}">
+        $if(c.ImageUrl)
+        <span class="card__photo"><img src="${c.ImageUrl}" alt="${c.Title}" loading="lazy"></span>
+        $else
+        $if(c.Color)
+        <span class="card__icon card__icon--round" style="background:${c.Color}">${c.Icon}</span>
+        $else
+        <span class="card__icon">${c.Icon}</span>
+        $endif
+        $endif
+        <span class="card__body">
+            <span class="card__title">${c.Title}</span>
+            <span class="card__subtitle">${c.Subtitle}</span>
+            $if(c.Text)<span class="card__text">${c.Text}</span>$endif
+        </span>
+    </a>
+    $endfor
+</div>

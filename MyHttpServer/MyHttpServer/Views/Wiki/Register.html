@@ -1,0 +1,57 @@
+<div class="auth-card">
+    <h1>Регистрация</h1>
+
+    $if(Errors)
+    <ul class="alert alert--error">
+        $foreach(e in Errors)<li>${e}</li>$endfor
+    </ul>
+    $endif
+
+    <form class="form" method="post" action="${BasePath}/account/register" data-validate novalidate>
+        <div class="field">
+            <label for="reg-login">Логин</label>
+            <input id="reg-login" name="login" type="text" value="${Login}" maxlength="20" autocomplete="username"
+                   data-label="Логин" data-required="true" data-maxlength="20"
+                   data-pattern="${LoginPattern}" data-message="${LoginMessage}"
+                   data-check-url="${BasePath}/api/check-login">
+            <div class="field-hint" id="login-status">3–20 символов: латинские буквы, цифры и «_».</div>
+            <div class="field-error"></div>
+        </div>
+
+        <div class="field">
+            <label for="displayName">Отображаемое имя</label>
+            <input id="displayName" name="displayName" type="text" value="${DisplayName}" maxlength="40"
+                   data-label="Имя" data-required="true" data-maxlength="40"
+                   data-pattern="${NamePattern}" data-message="${NameMessage}">
+            <div class="field-error"></div>
+        </div>
+
+        <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="text" value="${Email}" maxlength="120" autocomplete="email"
+                   data-label="Email" data-required="true" data-maxlength="120"
+                   data-pattern="${EmailPattern}" data-message="${EmailMessage}">
+            <div class="field-error"></div>
+        </div>
+
+        <div class="field">
+            <label for="reg-password">Пароль</label>
+            <input id="reg-password" name="password" type="password" maxlength="64" autocomplete="new-password"
+                   data-label="Пароль" data-required="true"
+                   data-pattern="${PasswordPattern}" data-message="${PasswordMessage}">
+            <div class="field-hint">Минимум 8 символов, буква и цифра.</div>
+            <div class="field-error"></div>
+        </div>
+
+        <div class="field">
+            <label for="passwordConfirm">Повторите пароль</label>
+            <input id="passwordConfirm" name="passwordConfirm" type="password" maxlength="64" autocomplete="new-password"
+                   data-label="Повтор пароля" data-required="true" data-match="reg-password" data-match-message="Пароли не совпадают.">
+            <div class="field-error"></div>
+        </div>
+
+        <button class="btn" type="submit">Создать аккаунт</button>
+    </form>
+
+    <p class="muted">Уже есть аккаунт? <a href="${BasePath}/account/login">Войти</a>.</p>
+</div>

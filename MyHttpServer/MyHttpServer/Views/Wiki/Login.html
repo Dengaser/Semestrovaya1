@@ -1,0 +1,29 @@
+<div class="auth-card">
+    <h1>Вход</h1>
+
+    $if(Errors)
+    <ul class="alert alert--error">
+        $foreach(e in Errors)<li>${e}</li>$endfor
+    </ul>
+    $endif
+
+    <form class="form" method="post" action="${BasePath}/account/login" data-validate novalidate>
+        <div class="field">
+            <label for="login">Логин</label>
+            <input id="login" name="login" type="text" value="${Login}" maxlength="20" autocomplete="username"
+                   data-label="Логин" data-required="true">
+            <div class="field-error"></div>
+        </div>
+
+        <div class="field">
+            <label for="password">Пароль</label>
+            <input id="password" name="password" type="password" maxlength="64" autocomplete="current-password"
+                   data-label="Пароль" data-required="true">
+            <div class="field-error"></div>
+        </div>
+
+        <button class="btn" type="submit">Войти</button>
+    </form>
+
+    <p class="muted">Нет аккаунта? <a href="${BasePath}/account/register">Зарегистрируйтесь</a>.</p>
+</div>

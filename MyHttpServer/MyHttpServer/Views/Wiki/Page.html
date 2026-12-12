@@ -1,0 +1,105 @@
+<nav class="breadcrumbs"><a href="${BasePath}/">Главная</a> › <a href="${KindHref}">${Kind}</a> › <span>${Heading}</span></nav>
+
+<div class="article-layout">
+    <article class="article">
+        <header class="article__head">
+            <h1>${Heading}</h1>
+            $if(EditHref)<a class="btn btn--small" href="${EditHref}">✎ Править</a>$endif
+        </header>
+        $if(Summary)<p class="lead">${Summary}</p>$endif
+
+        <div class="content">
+            $raw{BodyHtml}
+        </div>
+
+        $if(Related)
+        <section class="related">
+            <h2>Смотрите также</h2>
+            <div class="cards cards--compact">
+                $foreach(c in Related)
+                <a class="card $if(c.ImageUrl)card--photo$endif" href="${c.Href}">
+                    $if(c.ImageUrl)
+                    <span class="card__photo"><img src="${c.ImageUrl}" alt="${c.Title}" loading="lazy"></span>
+                    $else
+                    $if(c.Color)
+                    <span class="card__icon card__icon--round" style="background:${c.Color}">${c.Icon}</span>
+                    $else
+                    <span class="card__icon">${c.Icon}</span>
+                    $endif
+                    $endif
+                    <span class="card__body">
+                        <span class="card__title">${c.Title}</span>
+                        <span class="card__subtitle">${c.Subtitle}</span>
+                    </span>
+                </a>
+                $endfor
+            </div>
+        </section>
+        $endif
+
+        $if(AllowComments)
+        <section class="comments" id="comments">
+            <h2>Комментарии <span class="muted" id="comments-count"></span></h2>
+
+            <ul class="comment-list" id="comments-list">
+                $foreach(c in Comments)
+                <li class="comment">
+                    <div class="comment__head"><strong>${c.AuthorName}</strong> <span class="muted">${c.Date}</span></div>
+                    <p>${c.Text}</p>
+                </li>
+                $endfor
+            </ul>
+            <p class="muted" id="comments-empty">Пока нет комментариев — будьте первым.</p>
+
+            <h3>Оставить комментарий</h3>
+
+            $if(Errors)
+            <ul class="alert alert--error" id="comment-errors">
+                $foreach(e in Errors)<li>${e}</li>$endfor
+            </ul>
+            $else
+            <ul class="alert alert--error" id="comment-errors" hidden></ul>
+            $endif
+
+            <form class="form" id="comment-form" method="post" action="${BasePath}/wiki/comment" data-validate novalidate>
+                <input type="hidden" name="slug" value="${Slug}">
+
+                <div class="field">
+                    <label for="authorName">Ваше имя</label>
+                    <input id="authorName" name="authorName" type="text" value="${AuthorNameValue}" maxlength="40"
+                           data-label="Имя" data-required="true" data-maxlength="40"
+                           data-pattern="${NamePattern}" data-message="${NameMessage}">
+                    <div class="field-error"></div>
+                </div>
+
+                <div class="field">
+                    <label for="text">Комментарий</label>
+                    <textarea id="text" name="text" rows="4" maxlength="500" data-counter="500"
+                              data-label="Комментарий" data-required="true" data-minlength="3" data-maxlength="500">${TextValue}</textarea>
+                    <div class="field-error"></div>
+                </div>
+
+                <button class="btn" type="submit">Отправить</button>
+            </form>
+        </section>
+        $endif
+    </article>
+
+    <aside class="infobox">
+        <h2 class="infobox__title">${Heading}</h2>
+        $if(ImageUrl)
+        <img class="infobox__image" src="${ImageUrl}" alt="${Heading}">
+        $endif
+        <dl>
+            $foreach(row in Infobox)
+            <div class="infobox__row">
+                <dt>${row.Label}</dt>
+                <dd>
+                    $if(row.Color)<span class="dot" style="background:${row.Color}"></span>$endif
+                    $if(row.Href)<a href="${row.Href}">${row.Value}</a>$else${row.Value}$endif
+                </dd>
+            </div>
+            $endfor
+        </dl>
+    </aside>
+</div>
